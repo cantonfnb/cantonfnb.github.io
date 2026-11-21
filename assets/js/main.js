@@ -299,6 +299,7 @@
     { date: "Oct 31st, 2026", mealsShared: 105},
     { date: "Nov 7th, 2026", mealsShared: 133},
     { date: "Nov 14th, 2026", mealsShared: 116},
+    { date: "Nov 21th, 2026", mealsShared: 125},
   ];
 
   // Toiletry bag tracking started April 11th, 2026
@@ -335,6 +336,7 @@
     { date: "Oct 31st, 2026", toiletryBags: 34},
     { date: "Nov 7th, 2026", toiletryBags: 53},
     { date: "Nov 14th, 2026", toiletryBags: 38},
+    { date: "Nov 21th, 2026", toiletryBags: 53},
   ];
 
   function buildImpactTable() {
