@@ -224,181 +224,52 @@
     }
   });
 
-  const impactData = [
-    { date: "May 17th, 2025", mealsShared: 91 },
-    { date: "May 24th, 2025", mealsShared: 85},
-    { date: "June 21st, 2025", mealsShared: 100 },
-    { date: "June 28th, 2025", mealsShared: 125 },
-    { date: "July 5th, 2025", mealsShared: 101 },
-    { date: "July 12th, 2025", mealsShared: 110 },
-    { date: "July 19th, 2025", mealsShared: 126 },
-    { date: "July 26th 2025", mealsShared: 90 },
-    { date: "August 23rd, 2025", mealsShared: 107 },
-    { date: "August 30th, 2025", mealsShared: 125 },
-    { date: "September 6th, 2025", mealsShared: 135 },
-    { date: "September 13th, 2025", mealsShared: 148 },
-    { date: "September 20th, 2025", mealsShared: 162 },
+  /**
+   * Impact section: table, totals and charts.
+   * Data lives in assets/data/impact.json — add entries with scripts/add_impact.py
+   */
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-    { date: "September 27th, 2025", mealsShared: 85 },
-    { date: "October 4th, 2025", mealsShared: 170 },
-    { date: "October 11th, 2025", mealsShared: 131 },
-    { date: "October 18th, 2025", mealsShared: 137 },
-    { date: "October 25th, 2025", mealsShared: 182 },
-    { date: "November 1st, 2025", mealsShared: 168},
-    { date: "November 8th, 2025", mealsShared: 211},
-    { date: "November 15th, 2025", mealsShared: 185},
-    { date: "November 22nd, 2025", mealsShared: 174},
-    { date: "November 29th, 2025", mealsShared: 138},
-    { date: "December 6th, 2025", mealsShared: 110},
-    { date: "December 13th, 2025", mealsShared: 95},
-    { date: "December 20th, 2025", mealsShared: 101},
-    { date: "December 27th, 2025", mealsShared: 114},
-    { date: "January 3rd, 2026", mealsShared: 112},
-    { date: "January 10th, 2026", mealsShared: 127},
-    { date: "January 17th, 2026", mealsShared: 115},
-    { date: "January 24th, 2026", mealsShared: 123},
-    { date: "January 31st, 2026", mealsShared: 92},
-    { date: "February 7th, 2026", mealsShared: 105},
-    { date: "February 14th, 2026", mealsShared: 104},
-    { date: "February 21st, 2026", mealsShared: 152},
-    { date: "February 28th, 2026", mealsShared: 96},
-    { date: "March 7th, 2026", mealsShared: 95},
-    { date: "March 14th, 2026", mealsShared: 95},
-    { date: "March 21st 2026", mealsShared: 162},
-    { date: "March 28th 2026", mealsShared: 160},
-    { date: "April 4th 2026", mealsShared: 140},
-    { date: "April 11th, 2026", mealsShared: 153},
-    { date: "April 18th, 2026", mealsShared: 132},
-    { date: "April 25th, 2026", mealsShared: 132},
-    { date: "May 2nd, 2026", mealsShared: 126},
-    { date: "May 9th, 2026", mealsShared: 142},
-    { date: "May 16th, 2026", mealsShared: 138},
-    { date: "May 23rd, 2026", mealsShared: 165},
-    { date: "May 30th, 2026", mealsShared: 164},
-    { date: "Jun 6th, 2026", mealsShared: 175},
-    { date: "Jun 13th, 2026", mealsShared: 130},
-    { date: "Jun 20th, 2026", mealsShared: 168},
-    { date: "Jun 27th, 2026", mealsShared: 150},
-    { date: "Jul 4th, 2026", mealsShared: 106},
-    { date: "Jul 11th, 2026", mealsShared: 128},
-    { date: "Jul 18th, 2026", mealsShared: 170},
-    { date: "Jul 25th, 2026", mealsShared: 176},
-    { date: "Aug 1st, 2026", mealsShared: 166},
-    { date: "Aug 8th, 2026", mealsShared: 186},
-    { date: "Aug 15th, 2026", mealsShared: 216},
-    { date: "Aug 22th, 2026", mealsShared: 105},
-    { date: "Aug 29th, 2026", mealsShared: 155},
-    { date: "Sep 5th, 2026", mealsShared: 131},
-    { date: "Sep 12th, 2026", mealsShared: 142},
-    { date: "Sep 19th, 2026", mealsShared: 152},
-    { date: "Sep 26th, 2026", mealsShared: 169},
-    { date: "Oct 3rd, 2026", mealsShared: 190},
-    { date: "Oct 10th, 2026", mealsShared: 150},
-    { date: "Oct 17th, 2026", mealsShared: 121},
-    { date: "Oct 24th, 2026", mealsShared: 190},
-    { date: "Oct 31st, 2026", mealsShared: 105},
-    { date: "Nov 7th, 2026", mealsShared: 133},
-    { date: "Nov 14th, 2026", mealsShared: 116},
-    { date: "Nov 21th, 2026", mealsShared: 125},
-  ];
+  function parseISO(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return { y, m, d };
+  }
 
-  // Toiletry bag tracking started April 11th, 2026
-  const toiletryData = [
-    { date: "April 11th, 2026", toiletryBags: 55 },
-    { date: "April 18th, 2026", toiletryBags: 44 },
-    { date: "April 25th, 2026", toiletryBags: 44 },
-    { date: "May 2nd, 2026", toiletryBags: 37 },
-    { date: "May 9th, 2026", toiletryBags: 53 },
-    { date: "May 16th, 2026", toiletryBags: 50},
-    { date: "May 23rd, 2026", toiletryBags: 46},
-    { date: "May 30th, 2026", toiletryBags: 59},
-    { date: "Jun 6th, 2026", toiletryBags: 45},
-    { date: "Jun 13th, 2026", toiletryBags: 55},
-    { date: "Jun 20th, 2026", toiletryBags: 60},
-    { date: "Jun 27th, 2026", toiletryBags: 45},
-    { date: "Jul 4th, 2026", toiletryBags: 30},
-    { date: "Jul 11th, 2026", toiletryBags: 35},
-    { date: "Jul 18th, 2026", toiletryBags: 60},
-    { date: "Jul 25th, 2026", toiletryBags: 47},
-    { date: "Aug 1st, 2026", toiletryBags: 35},
-    { date: "Aug 8th, 2026", toiletryBags: 50},
-    { date: "Aug 15th, 2026", toiletryBags: 55},
-    { date: "Aug 22nd, 2026", toiletryBags: 33},
-    { date: "Aug 29th, 2026", toiletryBags: 51},
-    { date: "Sep 5th, 2026", toiletryBags: 43},
-    { date: "Sep 12th, 2026", toiletryBags: 36},
-    { date: "Sep 19th, 2026", toiletryBags: 49},
-    { date: "Sep 26th, 2026", toiletryBags: 63},
-    { date: "Oct 3rd, 2026", toiletryBags: 22},
-    { date: "Oct 10th, 2026", toiletryBags: 36},
-    { date: "Oct 17th, 2026", toiletryBags: 57},
-    { date: "Oct 24th, 2026", toiletryBags: 56},
-    { date: "Oct 31st, 2026", toiletryBags: 34},
-    { date: "Nov 7th, 2026", toiletryBags: 53},
-    { date: "Nov 14th, 2026", toiletryBags: 38},
-    { date: "Nov 21th, 2026", toiletryBags: 53},
-  ];
+  function formatLong(iso) {
+    const { y, m, d } = parseISO(iso);
+    return `${MONTHS[m - 1]} ${d}, ${y}`;
+  }
 
-  function buildImpactTable() {
+  function formatShort(iso) {
+    const { y, m, d } = parseISO(iso);
+    return `${MONTHS[m - 1]} ${d} '${String(y).slice(2)}`;
+  }
+
+  function buildImpactTable(entries) {
     const tableBody = select('.impact tbody');
     if (!tableBody) return;
 
-    tableBody.innerHTML = '';
+    const firstToiletryDate = entries.find(e => e.toiletryBags != null)?.date;
 
-    // Build a map of toiletry data by date
-    const toiletryMap = {};
-    toiletryData.forEach(entry => { toiletryMap[entry.date] = entry.toiletryBags; });
-
-    let toiletryTrackingStarted = false;
-
-    impactData.forEach(entry => {
-      const row = document.createElement('tr');
-      const toiletryBags = toiletryMap[entry.date];
-      let toiletryCell;
-      if (toiletryBags !== undefined) {
-        if (!toiletryTrackingStarted) {
-          toiletryCell = `<strong>${toiletryBags}</strong> <small class="text-muted">(tracking started)</small>`;
-          toiletryTrackingStarted = true;
-        } else {
-          toiletryCell = `<strong>${toiletryBags}</strong>`;
-        }
-      } else {
-        toiletryCell = '—';
+    // Newest first so the latest numbers are visible without scrolling
+    tableBody.innerHTML = [...entries].reverse().map(e => {
+      let toiletry = '—';
+      if (e.toiletryBags != null) {
+        toiletry = `<strong>${e.toiletryBags}</strong>`;
+        if (e.date === firstToiletryDate) toiletry += ' <small class="text-muted">(tracking started)</small>';
       }
-      row.innerHTML = `
-        <td>${entry.date}</td>
-        <td><strong>${entry.mealsShared}</strong></td>
-        <td>${toiletryCell}</td>
-      `;
-      tableBody.appendChild(row);
-    });
-
-    calculateImpactStats();
-
-    buildImpactChart();
+      return `<tr><td>${formatLong(e.date)}</td><td><strong>${e.meals ?? '—'}</strong></td><td>${toiletry}</td></tr>`;
+    }).join('');
   }
 
-  function calculateImpactStats() {
-    let totalMeals = 0;
-    let totalServes = impactData.length;
+  function calculateImpactStats(entries, historicalServes) {
+    const sum = key => entries.reduce((total, e) => total + (e[key] || 0), 0);
+    const totalServes = entries.filter(e => e.meals != null).length;
 
-    // Historical serves before detailed tracking (May 2021 - April 2025)
-    const historicalServes = 214; // Serves before May 2025
-    const totalHistoricalServes = historicalServes + totalServes;
-
-    impactData.forEach(entry => {
-      totalMeals += entry.mealsShared;
-    });
-
-    let totalToiletryBags = 0;
-    toiletryData.forEach(entry => {
-      totalToiletryBags += entry.toiletryBags;
-    });
-
-    animateNumber('total-meals', totalMeals);
+    animateNumber('total-meals', sum('meals'));
     animateNumber('total-serves', totalServes);
-    animateNumber('total-historical-serves', totalHistoricalServes);
-    animateNumber('total-toiletry-bags', totalToiletryBags);
+    animateNumber('total-historical-serves', historicalServes + totalServes);
+    animateNumber('total-toiletry-bags', sum('toiletryBags'));
   }
 
   function animateNumber(elementId, targetNumber) {
@@ -407,142 +278,94 @@
 
     const duration = 1500;
     const startTime = performance.now();
-    const startNumber = 0;
 
     function updateNumber(currentTime) {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
+      const progress = Math.min((currentTime - startTime) / duration, 1);
       const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-      const currentNumber = Math.floor(startNumber + (targetNumber - startNumber) * easeOutQuart);
-
-      element.textContent = currentNumber;
-
-      if (progress < 1) {
-        requestAnimationFrame(updateNumber);
-      } else {
-        element.textContent = targetNumber;
-      }
+      element.textContent = Math.floor(targetNumber * easeOutQuart).toLocaleString();
+      if (progress < 1) requestAnimationFrame(updateNumber);
     }
 
     requestAnimationFrame(updateNumber);
   }
 
-  function buildImpactChart() {
-    // Build toiletry map
-    const toiletryMap = {};
-    toiletryData.forEach(entry => { toiletryMap[entry.date] = entry.toiletryBags; });
-    const toiletryValues = impactData.map(entry => toiletryMap[entry.date] ?? 0);
-    const mealsData = impactData.map(entry => entry.mealsShared);
-    const labels = impactData.map(entry => {
-      const parts = entry.date.replace(/(\d+)(st|nd|rd|th)/, '$1').split(' ');
-      return `${parts[0]} ${parts[1]}`;
+  function renderLineChart(canvas, points, label, color) {
+    if (!canvas || typeof Chart === 'undefined') return;
+
+    const isSmall = window.matchMedia('(max-width: 576px)').matches;
+    const dense = points.length > 30;
+
+    new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: points.map(p => formatShort(p.date)),
+        datasets: [{
+          label,
+          data: points.map(p => p.value),
+          borderColor: color,
+          backgroundColor: color + '1a',
+          borderWidth: isSmall ? 2 : 3,
+          fill: true,
+          tension: 0.3,
+          pointBackgroundColor: color,
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 1,
+          // Hide dots when there are lots of weeks; they still appear on hover/tap
+          pointRadius: dense || isSmall ? 0 : 4,
+          pointHoverRadius: 6,
+          pointHitRadius: 10
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: { title: items => formatLong(points[items[0].dataIndex].date) }
+          }
+        },
+        scales: {
+          y: { beginAtZero: true, grid: { color: 'rgba(0, 0, 0, 0.08)' }, ticks: { font: { size: 11 } } },
+          x: {
+            grid: { display: false },
+            ticks: {
+              font: { size: isSmall ? 10 : 11 },
+              maxRotation: 0,
+              autoSkip: true,
+              maxTicksLimit: isSmall ? 4 : 8
+            }
+          }
+        }
+      }
     });
+  }
 
-    // Meals chart
-    const mealsCanvas = select('#mealsChart');
-    if (mealsCanvas) {
-      new Chart(mealsCanvas, {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            label: 'Meals Shared',
-            data: mealsData,
-            borderColor: '#009961',
-            backgroundColor: 'rgba(0, 153, 97, 0.1)',
-            borderWidth: 3,
-            fill: true,
-            tension: 0.4,
-            pointBackgroundColor: '#009961',
-            pointBorderColor: '#ffffff',
-            pointBorderWidth: 2,
-            pointRadius: 6,
-            pointHoverRadius: 8
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: true, position: 'top', labels: { usePointStyle: true, padding: 20, font: { size: 14 } } }
-          },
-          scales: {
-            y: { beginAtZero: true, grid: { color: 'rgba(0, 0, 0, 0.1)' }, ticks: { font: { size: 12 } } },
-            x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 45 } }
-          }
-        }
-      });
-    }
+  function buildImpactCharts(entries) {
+    const series = key => entries.filter(e => e[key] != null).map(e => ({ date: e.date, value: e[key] }));
+    renderLineChart(select('#mealsChart'), series('meals'), 'Meals Shared', '#009961');
+    renderLineChart(select('#toiletryChart'), series('toiletryBags'), 'Toiletry Bags', '#3b82f6');
+  }
 
-    // Toiletry chart — only show dates where we actually tracked toiletries
-    const toiletryCanvas = select('#toiletryChart');
-    if (toiletryCanvas) {
-      const firstTrackedIndex = toiletryValues.findIndex(v => v !== 0);
-      const tLabels = labels.slice(firstTrackedIndex);
-      const tValues = toiletryValues.slice(firstTrackedIndex);
-
-      new Chart(toiletryCanvas, {
-        type: 'line',
-        data: {
-          labels: tLabels,
-          datasets: [{
-            label: 'Toiletry Bags',
-            data: tValues,
-            borderColor: '#3b82f6',
-            backgroundColor: 'rgba(59, 130, 246, 0.1)',
-            borderWidth: 3,
-            fill: true,
-            tension: 0.4,
-            pointBackgroundColor: '#3b82f6',
-            pointBorderColor: '#ffffff',
-            pointBorderWidth: 3,
-            pointRadius: 8,
-            pointHoverRadius: 10
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: true, position: 'top', labels: { usePointStyle: true, padding: 20, font: { size: 14 } } }
-          },
-          scales: {
-            y: { beginAtZero: true, grid: { color: 'rgba(0, 0, 0, 0.1)' }, ticks: { font: { size: 12 } } },
-            x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 45 } }
-          }
-        }
-      });
+  async function initImpact() {
+    if (!select('.impact')) return;
+    try {
+      const res = await fetch('assets/data/impact.json', { cache: 'no-cache' });
+      const data = await res.json();
+      const entries = [...data.entries].sort((a, b) => a.date.localeCompare(b.date));
+      buildImpactTable(entries);
+      calculateImpactStats(entries, data.historicalServes || 0);
+      buildImpactCharts(entries);
+    } catch (err) {
+      console.error('Could not load impact data', err);
     }
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', buildImpactTable);
+    document.addEventListener('DOMContentLoaded', initImpact);
   } else {
-    buildImpactTable();
+    initImpact();
   }
 
 })()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
